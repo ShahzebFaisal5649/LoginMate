@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LoginMate</string>
+    <string name="tagline">Private notes behind your own password, kept on this phone.</string>
+    <string name="sign_in_heading">Welcome back</string>
+    <string name="create_heading">Create your account</string>
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="create_account">Create account</string>
+    <string name="need_account">New here? Create an account</string>
+    <string name="have_account">I already have an account</string>
+    <string name="fingerprint_sign_in">Sign in with fingerprint</string>
+    <string name="suggest_password">Suggest a strong password</string>
+    <string name="suggested_hint">Password filled in and shown. Save it somewhere safe.</string>
+    <string name="no_recovery">There is no password reset. If you forget it, your notes cannot be recovered.</string>
+    <string name="mismatch">The passwords do not match</string>
+    <string name="required">Required</string>
+    <string name="username_taken">That username is already used on this phone</string>
+    <string name="wrong_login">Wrong username or password</string>
+    <string name="wrong_password">Wrong password</string>
+    <string name="too_many">Too many wrong attempts. Wait and try again.</string>
+    <string name="locked_out">Too many wrong attempts. Try again in %1$d seconds.</string>
+    <string name="tab_notes">Notes</string>
+    <string name="tab_security">Activity</string>
+    <string name="tab_account">Account</string>
+    <string name="new_note">New note</string>
+    <string name="search_notes">Search notes</string>
+    <string name="notes_empty">No notes yet. What you write here is encrypted on this phone.</string>
+    <string name="notes_no_match">No note matches your search.</string>
+    <string name="untitled">Untitled note</string>
+    <string name="note_title">Title</string>
+    <string name="note_body">Write your note</string>
+    <string name="back">Back</string>
+    <string name="delete">Delete</string>
+    <string name="delete_note">Delete this note?</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="profile">Profile</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="phone">Phone (optional)</string>
+    <string name="address">Address (optional)</string>
+    <string name="no_phone">No phone number</string>
+    <string name="no_address">No address</string>
+    <string name="security">Security</string>
+    <string name="fingerprint">Fingerprint sign-in</string>
+    <string name="fingerprint_turn_on">Turn on fingerprint sign-in</string>
+    <string name="fingerprint_hint">Your password still works.</string>
+    <string name="fingerprint_none">Set up a fingerprint in the phone settings first.</string>
+    <string name="fingerprint_unavailable">Fingerprint could not be used. Sign in with your password.</string>
+    <string name="fingerprint_changed">The phone\'s fingerprints changed. Sign in with your password and turn it on again.</string>
+    <string name="change_password">Change password</string>
+    <string name="current_password">Current password</string>
+    <string name="new_password">New password</string>
+    <string name="password_changed">Password changed</string>
+    <string name="lock_after">Lock after leaving the app</string>
+    <string name="theme">Theme</string>
+    <string name="sign_out">Sign out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_warning">This removes the account and all its notes from this phone. Enter your password to confirm.</string>
+    <string-array name="strength">
+        <item>Password strength</item>
+        <item>Weak</item>
+        <item>Fair</item>
+        <item>Good</item>
+        <item>Strong</item>
+    </string-array>
+    <string-array name="lock_delays">
+        <item>Immediately</item>
+        <item>After 30 seconds</item>
+        <item>After 1 minute</item>
+        <item>After 5 minutes</item>
+    </string-array>
+    <string-array name="themes">
+        <item>Follow the phone</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+</resources>

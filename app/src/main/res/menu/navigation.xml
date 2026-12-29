@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_notes" android:icon="@drawable/ic_note" android:title="@string/tab_notes" />
+    <item android:id="@+id/tab_security" android:icon="@drawable/ic_shield" android:title="@string/tab_security" />
+    <item android:id="@+id/tab_account" android:icon="@drawable/ic_person" android:title="@string/tab_account" />
+</menu>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoginMate: private notes on your Android phone</title>
+<meta name="description" content="An Android app that keeps encrypted notes behind your own password. No internet access.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap bar">
+  <span class="brand">LoginMate</span>
+  <a href="https://github.com/ShahzebFaisal5649/LoginMate">Source code</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Notes that open only for you.</h1>
+      <p class="lead">LoginMate is an Android app that keeps your notes encrypted behind your own password, on your own phone. It does not request internet access.</p>
+      <p class="actions">
+        <a class="button" href="https://github.com/ShahzebFaisal5649/LoginMate/releases">Get the APK from Releases</a>
+      </p>
+      <p class="small">For Android 8.0 or newer. If the Releases page is empty, no build has been published yet. Installing an APK outside the Play Store needs your permission in Android settings.</p>
+    </div>
+    <figure>
+      <div id="stage">
+        <div id="fallback" class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="mark"></div>
+            <b>Welcome back</b>
+            <i></i><i></i>
+            <em>Sign in</em>
+          </div>
+        </div>
+      </div>
+      <figcaption class="small">Illustration of the sign-in screen, not a screenshot. Drag to turn it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap">
+    <h2>What it does</h2>
+    <dl class="features">
+      <div><dt>Encrypted notes</dt><dd>Titles and text are sealed with AES-256-GCM. The key is locked by your password.</dd></div>
+      <div><dt>No stored password</dt><dd>The phone keeps a salted PBKDF2-SHA256 check value (310,000 iterations), never the password itself.</dd></div>
+      <div><dt>Fingerprint sign-in</dt><dd>Optional, backed by the Android Keystore. Your password keeps working.</dd></div>
+      <div><dt>Guess protection</dt><dd>Five wrong passwords pause sign-in, and the pause grows with each further try.</dd></div>
+      <div><dt>Locks itself</dt><dd>Choose how soon after you leave the app. Screenshots are blocked.</dd></div>
+      <div><dt>Accounts</dt><dd>Several per phone, with profile editing, password change, deletion and an activity log.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap limits">
+    <h2>Before you rely on it</h2>
+    <ul>
+      <li>There is no password reset. If you forget your password, your notes are gone.</li>
+      <li>There is no sync or backup. Uninstalling the app removes everything.</li>
+      <li>Profile details and the activity log are kept in the app's private storage without encryption.</li>
+      <li>It has not had an independent security review.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap small">Built by <a href="https://github.com/ShahzebFaisal5649">Shahzeb Faisal</a>.</footer>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

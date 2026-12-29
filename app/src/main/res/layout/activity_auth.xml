@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+<LinearLayout android:id="@+id/form" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp" android:gravity="center_vertical">
+<ImageView android:layout_width="72dp" android:layout_height="72dp" android:background="@drawable/badge"
+    android:src="@drawable/ic_mark" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+<TextView android:id="@+id/heading" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:layout_marginTop="24dp" android:text="@string/sign_in_heading"
+    android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+    android:layout_marginBottom="8dp" android:text="@string/tagline" android:textColor="@color/muted" />
+<com.google.android.material.textfield.TextInputLayout style="@style/Field" android:id="@+id/username" android:hint="@string/username" android:importantForAutofill="yes">
+    <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="text|textNoSuggestions" android:imeOptions="actionNext" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout style="@style/Field" android:id="@+id/email" android:hint="@string/email" android:visibility="gone">
+    <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textEmailAddress" android:imeOptions="actionNext" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout style="@style/Field" android:id="@+id/password" android:hint="@string/password" app:endIconMode="password_toggle">
+    <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textPassword" android:imeOptions="actionDone" />
+</com.google.android.material.textfield.TextInputLayout>
+<LinearLayout android:id="@+id/strength_row" android:visibility="gone" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/strength_bar"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100"
+        app:trackCornerRadius="4dp" />
+    <TextView android:id="@+id/strength_label" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall" />
+</LinearLayout>
+<com.google.android.material.button.MaterialButton style="@style/Widget.Material3.Button.TextButton" android:id="@+id/suggest"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+    android:minHeight="52dp" android:text="@string/suggest_password" android:visibility="gone" />
+<com.google.android.material.textfield.TextInputLayout style="@style/Field" android:id="@+id/confirm" android:hint="@string/confirm_password" app:endIconMode="password_toggle" android:visibility="gone">
+    <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:inputType="textPassword" android:imeOptions="actionDone" />
+</com.google.android.material.textfield.TextInputLayout>
+<TextView android:id="@+id/no_recovery" android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:layout_marginTop="8dp" android:text="@string/no_recovery" android:textColor="@color/accent"
+    android:visibility="gone" />
+<com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+    android:indeterminate="true" android:visibility="invisible" />
+<com.google.android.material.button.MaterialButton style="@style/Widget.Material3.Button" android:id="@+id/submit"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+    android:minHeight="52dp" android:text="@string/sign_in" />
+<com.google.android.material.button.MaterialButton style="@style/Widget.Material3.Button.OutlinedButton" android:id="@+id/fingerprint"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+    android:minHeight="52dp" android:text="@string/fingerprint_sign_in" android:visibility="gone" app:icon="@drawable/ic_fingerprint" />
+<com.google.android.material.button.MaterialButton style="@style/Widget.Material3.Button.TextButton" android:id="@+id/switch_mode"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+    android:minHeight="52dp" android:text="@string/need_account" />
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
