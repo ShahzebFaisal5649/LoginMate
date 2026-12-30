@@ -16,7 +16,7 @@ import io.github.shahzebfaisal5649.loginmate.core.Credentials;
 import io.github.shahzebfaisal5649.loginmate.core.Crypto;
 import io.github.shahzebfaisal5649.loginmate.core.LockoutPolicy;
 
-/** All stored data. Note text is encrypted with the account's data key. */
+/** All stored data. Note text and profile details are encrypted with the account's data key. */
 public final class AccountRepository implements AutoCloseable {
     public enum Status { OK, WRONG, LOCKED }
 
@@ -71,9 +71,13 @@ public final class AccountRepository implements AutoCloseable {
         byte[] dataKey = Crypto.randomBytes(32);
         ContentValues values = credentialValues(Credentials.create(password, dataKey, iterations));
         values.put("username", username);
-        values.put("email", email);
+        values.put("email", "");
         try {
             long id = db().insertOrThrow("accounts", null, values);
+            // Written second because the account id is part of what the encryption checks.
+            ContentValues sealed = new ContentValues();
+            putProfile(sealed, id, dataKey, "email", email);
+            db().update("accounts", sealed, "id = ?", args(id));
             log(id, "Account created");
             return id;
         } catch (SQLiteConstraintException e) {
@@ -111,6 +115,7 @@ public final class AccountRepository implements AutoCloseable {
                     .unlock(password);
             if (dataKey != null) {
                 resetFailures(id);
+                protectProfile(id, dataKey);
                 if (logSuccess) {
                     log(id, "Signed in with password");
                 }
@@ -139,11 +144,22 @@ public final class AccountRepository implements AutoCloseable {
         db().update("accounts", values, "id = ?", args(id));
     }
 
-    public void recordFingerprintSignIn(long id) {
+    public void recordFingerprintSignIn(long id, byte[] dataKey) {
         resetFailures(id);
+        protectProfile(id, dataKey);
         log(id, "Signed in with fingerprint");
     }
 
+    /** The account with its profile details, which need the data key. */
+    public Models.Account account(long id, byte[] dataKey) {
+        Models.Account a = query("id = ?", Long.toString(id));
+        if (a != null) {
+            readProfile(a, dataKey);
+        }
+        return a;
+    }
+
+    /** Without the data key: the profile details are left empty. */
     public Models.Account account(long id) {
         return query("id = ?", Long.toString(id));
     }
@@ -153,7 +169,7 @@ public final class AccountRepository implements AutoCloseable {
     }
 
     private Models.Account query(String where, String arg) {
-        String[] columns = {"id", "username", "email", "phone", "address", "fingerprint"};
+        String[] columns = {"id", "username", "fingerprint"};
         try (Cursor c = db().query("accounts", columns, where, new String[] {arg}, null, null, null)) {
             if (!c.moveToFirst()) {
                 return null;
@@ -161,19 +177,74 @@ public final class AccountRepository implements AutoCloseable {
             Models.Account a = new Models.Account();
             a.id = c.getLong(0);
             a.username = c.getString(1);
-            a.email = c.getString(2);
-            a.phone = c.getString(3);
-            a.address = c.getString(4);
-            a.fingerprintBlob = c.getBlob(5);
+            a.email = "";
+            a.phone = "";
+            a.address = "";
+            a.fingerprintBlob = c.getBlob(2);
             return a;
         }
     }
 
-    public void updateProfile(long id, String email, String phone, String address) {
+    private static final String[] PROFILE = {"email", "phone", "address"};
+
+    private static String profileContext(long accountId, String field) {
+        return "profile:" + accountId + ":" + field;
+    }
+
+    /** An empty value stays empty; anything else is stored encrypted. */
+    private static void putProfile(ContentValues values, long id, byte[] dataKey, String field, String text) {
+        if (text.isEmpty()) {
+            values.put(field, "");
+        } else {
+            values.put(field, Crypto.encrypt(dataKey, text.getBytes(StandardCharsets.UTF_8),
+                    profileContext(id, field)));
+        }
+    }
+
+    private void readProfile(Models.Account a, byte[] dataKey) {
+        try (Cursor c = db().query("accounts", PROFILE, "id = ?", args(a.id), null, null, null)) {
+            if (!c.moveToFirst()) {
+                return;
+            }
+            String[] text = new String[PROFILE.length];
+            for (int i = 0; i < PROFILE.length; i++) {
+                if (c.getType(i) != Cursor.FIELD_TYPE_BLOB) {
+                    text[i] = c.getString(i);
+                } else if (dataKey == null) {
+                    text[i] = "";
+                } else {
+                    text[i] = open(dataKey, c.getBlob(i), profileContext(a.id, PROFILE[i]));
+                }
+            }
+            a.email = text[0];
+            a.phone = text[1];
+            a.address = text[2];
+        }
+    }
+
+    /** Encrypts details that an earlier version saved as plain text. Runs when the key is available. */
+    private void protectProfile(long id, byte[] dataKey) {
         ContentValues values = new ContentValues();
-        values.put("email", email);
-        values.put("phone", phone);
-        values.put("address", address);
+        try (Cursor c = db().query("accounts", PROFILE, "id = ?", args(id), null, null, null)) {
+            if (!c.moveToFirst()) {
+                return;
+            }
+            for (int i = 0; i < PROFILE.length; i++) {
+                if (c.getType(i) == Cursor.FIELD_TYPE_STRING && !c.getString(i).isEmpty()) {
+                    putProfile(values, id, dataKey, PROFILE[i], c.getString(i));
+                }
+            }
+        }
+        if (values.size() > 0) {
+            db().update("accounts", values, "id = ?", args(id));
+        }
+    }
+
+    public void updateProfile(long id, byte[] dataKey, String email, String phone, String address) {
+        ContentValues values = new ContentValues();
+        putProfile(values, id, dataKey, "email", email);
+        putProfile(values, id, dataKey, "phone", phone);
+        putProfile(values, id, dataKey, "address", address);
         db().update("accounts", values, "id = ?", args(id));
         log(id, "Profile updated");
     }

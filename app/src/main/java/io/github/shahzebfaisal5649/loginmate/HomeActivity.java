@@ -128,7 +128,7 @@ public class HomeActivity extends BaseActivity {
         if (!Session.isOpen()) {
             return;
         }
-        Models.Account account = app().repository().account(Session.accountId());
+        Models.Account account = app().repository().account(Session.accountId(), Session.dataKey());
         if (account == null) {
             signOut();
             return;
@@ -197,7 +197,7 @@ public class HomeActivity extends BaseActivity {
     }
 
     private void editProfile() {
-        Models.Account account = app().repository().account(Session.accountId());
+        Models.Account account = app().repository().account(Session.accountId(), Session.dataKey());
         View view = getLayoutInflater().inflate(R.layout.dialog_profile, null);
         TextInputLayout email = view.findViewById(R.id.edit_email);
         TextInputLayout phone = view.findViewById(R.id.edit_phone);
@@ -213,14 +213,14 @@ public class HomeActivity extends BaseActivity {
             if (!valid || !Session.isOpen()) {
                 return;
             }
-            app().repository().updateProfile(account.id, newEmail, newPhone, Forms.text(address).trim());
+            app().repository().updateProfile(account.id, Session.dataKey(), newEmail, newPhone, Forms.text(address).trim());
             dialog.dismiss();
             refresh();
         });
     }
 
     private void changePassword() {
-        Models.Account account = app().repository().account(Session.accountId());
+        Models.Account account = app().repository().account(Session.accountId(), Session.dataKey());
         View view = getLayoutInflater().inflate(R.layout.dialog_password, null);
         TextInputLayout current = view.findViewById(R.id.current_password);
         TextInputLayout next = view.findViewById(R.id.new_password);

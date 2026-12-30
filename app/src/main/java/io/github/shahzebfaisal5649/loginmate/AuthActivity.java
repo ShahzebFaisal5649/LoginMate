@@ -215,7 +215,7 @@ public class AuthActivity extends BaseActivity {
         Fingerprint.open(this, account.id, account.fingerprintBlob, new Fingerprint.Result() {
             @Override
             public void done(byte[] dataKey) {
-                app().repository().recordFingerprintSignIn(account.id);
+                app().repository().recordFingerprintSignIn(account.id, dataKey);
                 finishSignIn(account.username, account.id, dataKey);
             }
 

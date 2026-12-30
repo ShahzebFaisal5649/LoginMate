@@ -6,7 +6,7 @@ An Android app (Java) that keeps private notes behind a password of your own. Ev
 
 - Several accounts on one phone, each with its own notes
 - Passwords are never stored. Each account keeps a random salt, a PBKDF2-HMAC-SHA256 verifier (310,000 iterations) and an AES-256 data key sealed under the password
-- Note titles and text are encrypted with AES-GCM
+- Note titles and text, and the profile email, phone and address, are encrypted with AES-GCM
 - Fingerprint sign-in, with the data key sealed by an Android Keystore key that needs a biometric check
 - Sign-in pauses after five wrong passwords, with longer pauses after that
 - Locks after being left in the background, and blocks screenshots
@@ -18,15 +18,15 @@ An Android app (Java) that keeps private notes behind a password of your own. Ev
 
 - There is no password reset. A forgotten password means the notes cannot be recovered.
 - There is no sync or backup. Uninstalling the app removes the data.
-- Usernames, email, phone, address and the activity log are stored unencrypted in the app's private storage.
+- Usernames and the activity log are stored unencrypted in the app's private storage: the username is needed to find the account at sign-in, and failed attempts are logged before anything is unlocked. The published v2.0 APK also stores email, phone and address unencrypted.
 - The lockout uses the phone's clock and protects the sign-in screen, not a copied database.
 
 ## Build
 
-Needs JDK 17, the Android SDK (platform 35) and Gradle 8.11.1. There is no Gradle wrapper in the repository.
+Needs JDK 17 and the Android SDK (platform 35). The Gradle wrapper fetches Gradle 8.11.1.
 
 ```bash
-gradle testDebugUnitTest assembleRelease
+./gradlew testDebugUnitTest assembleRelease
 ```
 
 Android 8.0 (API 26) or newer.
